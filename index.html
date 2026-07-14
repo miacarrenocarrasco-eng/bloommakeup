@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Makeup</title>
+
+    <style>
+              
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            background-color:#F8F1E7;
+            color:#5A2330;
+        }
+
+        header{
+            background:linear-gradient(135deg,#F8C8DC,#7A1E32);
+            color:white;
+            text-align:center;
+            padding:40px 20px;
+        }
+
+        header h1{
+            font-size:3rem;
+            margin-bottom:10px;
+        }
+
+        nav{
+            background-color:#7A1E32;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        section{
+            padding:50px 10%;
+        }
+
+        h2{
+            color:#7A1E32;
+            margin-bottom:20px;
+        }
+
+        .productos{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:20px;
+            text-align:center;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .card img{
+            width:100%;
+            border-radius:10px;
+            margin-bottom:15px;
+        }
+
+        .precio{
+            color:#7A1E32;
+            font-size:1.2rem;
+            font-weight:bold;
+            margin-top:10px;
+        }
+
+        .info{
+            background-color:#F8C8DC;
+            border-radius:15px;
+            padding:25px;
+            margin-bottom:25px;
+        }
+
+        footer{
+            background-color:#7A1E32;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:30px;
+        }
+
+        button{
+            background-color:#7A1E32;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:8px;
+            margin-top:10px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color:#5A2330;
+        }
+
+        /* BOTONES FLOTANTES */
+
+.social-buttons{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    z-index:9999;
+}
+
+.social-buttons a{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 0 20px #7A1E32;
+    transition:.3s;
+}
+
+.social-buttons a:hover{
+    transform:scale(1.1);
+}
+
+.social-buttons img{
+    width:35px;
+}
+        
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Bloom Makeup</h1>
+    <p>Realza tu belleza natural con productos de calidad.</p>
+</header>
+
+<nav>
+    <a href="#productos">Productos</a>
+    <a href="#mision">Misión</a>
+    <a href="#vision">Visión</a>
+    <a href="#objetivo">Nuestro Propósito</a>
+    <a href="#" onclick="verCarrito()">🛒 Carrito</a> 
+</nav>
+
+<section id="productos">
+    <h2>Nuestros Productos</h2>
+
+    <div class="productos">
+
+        <div class="card">
+            <img src="https://i5.walmartimages.cl/asr/72618d1c-f1c4-42ed-b8a2-36fa10f45b02.5b7b27aa0b4b5e2bd10df603417dea89.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Labial">
+            <h3>Labial Velvet Rose</h3>
+            <p>Color intenso y acabado aterciopelado.</p>
+            <p class="precio">$7.990</p>
+            <button class="comprar" onclick="comprar('Labial Velvet Rose', 7990)">Agregar al carrito</button>
+        </div>
+
+        <div class="card">
+            <img src="https://nude-face.cl/cdn/shop/files/BAFD3D01-A844-492B-9977-CC58D745647B.webp?v=1764984577" alt="Paleta">
+            <h3>Paleta Blossom</h3>
+            <p>18 tonos inspirados en flores.</p>
+            <p class="precio">$30.990</p>
+            <button class="comprar" onclick="comprar('Paleta Blossom', 30990)">Agregar al carrito</button>
+        </div>
+
+        <div class="card">
+            <img src="https://s2.ppllstatics.com/mujerhoy/www/multimedia/2025/10/23/air-foundation-base-maquillaje-charlotte-tilbury-k1QC--650x650@Mujer%20Hoy.jpg" alt="Base">
+            <h3>Base Natural Glow</h3>
+            <p>Cobertura ligera y acabado luminoso.</p>
+            <p class="precio">$19.990</p>
+             <button class="comprar" onclick="comprar('Base Natural Glow', 19990)">Agregar al carrito</button>
+        </div>    
+
+        <div class="card">
+            <img src="https://aztra.pe/cdn/shop/files/AD00135.jpg?v=1737735747&width=1000" alt="Rubor">
+            <h3>Rubor Pink Bloom</h3>
+            <p>Color suave para un look fresco.</p>
+            <p class="precio">$18.990</p>
+            <button class="comprar" onclick="comprar('Rubor Pink Bloom', 18990)">Agregar al carrito</button>
+        </div>    
+
+          <div class="card">
+            <img src="https://m.media-amazon.com/images/I/81Smhld95WL.jpg" alt="Gloss">
+            <h3>Gloss</h3>
+            <p>Brillo hidratante con acabado luminoso.</p>
+            <p class="precio">$9.990</p>
+             <button class="comprar" onclick="comprar('Gloss', 9990)">Agregar al carrito</button>
+        </div>    
+
+        <div class="card">
+            <img src="https://r.bolder.run/3846/original/800016-CPCOMAY300.jpg" alt="Mascara de Pestañas">
+            <h3>Mascara de Pestañas</h3>
+            <p>Pestañas más largas y definidas.</p>
+            <p class="precio">$4.990</p>
+             <button class="comprar" onclick="comprar('Mascara de Pestañas', 4990)">Agregar al carrito</button>
+        </div>   
+
+        <div class="card">
+            <img src="https://jessikaarangomakeup.com/wp-content/uploads/2023/11/451676_swatch-scaled-1.jpeg" alt="Corrector">
+            <h3>Corrector Perfect Skin</h3>
+            <p>Cobertura alta para un acabado natural.</p>
+            <p class="precio">$15.990</p>
+             <button class="comprar" onclick="comprar('Corrector Perfect Skin', 15990)">Agregar al carrito</button>
+        </div>      
+
+        <div class="card">
+            <img src="https://blushbarcl.vtexassets.com/arquivos/ids/218771/2--1-.jpg?v=639179610816530000" alt="Polvos Sueltos">
+            <h3>Polvos Sueltos Skin</h3>
+            <p>Controla el brillo durante todo el día.</p>
+            <p class="precio">$17.990</p>
+             <button class="comprar" onclick="comprar('Polvos Sueltos Skin', 17990)">Agregar al carrito</button>
+        </div>  
+        
+        <div class="card">
+            <img src="https://media.falabella.com/falabellaCL/15044644_1/w=800,h=800,fit=pad" alt="Fijador">
+            <h3>Spray Fix Beauty</h3>
+            <p>Fija el maquillaje hasta por 16 horas.</p>
+            <p class="precio">$16.990</p>
+             <button class="comprar" onclick="comprar('Spray Fix Beauty', 16990)">Agregar al carrito</button>
+        </div>    
+
+        <div class="card">
+            <img src="https://sallybeauty.vtexassets.com/arquivos/ids/169410/920250.jpg?v=638586589056470000" alt="Delineador">
+            <h3>Delineador Black Ink</h3>
+            <p>Trazo preciso y resistente al agua.</p>
+            <p class="precio">$5.990</p>
+            <button class="comprar" onclick="comprar('Delineador Black Ink', 5990)">Agregar al carrito</button>
+        </div>    
+    </div>
+</section>
+
+<section id="mision">
+    <div class="info">
+        <h2>Nuestra Misión</h2>
+        <p>
+            En Bloom Makeup buscamos potenciar la confianza y la belleza de cada persona
+            mediante productos de maquillaje innovadores, accesibles y de excelente calidad,
+            promoviendo la autenticidad y la expresión personal.
+        </p>
+    </div>
+</section>
+
+<section id="vision">
+    <div class="info">
+        <h2>Nuestra Visión</h2>
+        <p>
+            Ser una marca reconocida a nivel nacional e internacional por ofrecer
+            productos de maquillaje que combinen tendencia, calidad y sostenibilidad,
+            convirtiéndonos en la primera elección de nuestros clientes.
+        </p>
+    </div>
+</section>
+
+<section id="objetivo">
+    <div class="info">
+        <h2>¿Qué Buscamos?</h2>
+        <p>
+            Buscamos inspirar a nuestros clientes a sentirse seguros, únicos y auténticos.
+            Queremos crear una comunidad donde la belleza sea una forma de expresión,
+            ofreciendo productos que acompañen cada estilo, ocasión y personalidad.
+        </p>
+    </div>
+</section>
+
+<!-- SCRIPT -->
+
+<script>
+
+const cards = document.querySelectorAll('.card, .product, .stat');
+
+window.addEventListener('scroll', ()=>{
+
+    cards.forEach(card=>{
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }
+
+    });
+
+});
+
+cards.forEach(card=>{
+
+    card.style.opacity = "0";
+    card.style.transform = "translateY(80px)";
+    card.style.transition = "0.8s";
+
+});
+
+let carrito = [];
+
+/* ========================= */
+/* CARRITO DE COMPRAS */
+/* ========================= */
+
+function comprar(nombre, precio){
+
+    carrito.push({
+        nombre: nombre,
+        precio: precio
+    });
+
+    alert(nombre + " fue agregado al carrito.");
+
+}
+
+function verCarrito(){
+
+    let mensaje = "🛒 CARRITO\n\n";
+    let total = 0;
+
+    carrito.forEach(producto=>{
+
+        mensaje += producto.nombre + " - $" + producto.precio + "\n";
+        total += producto.precio;
+
+    });
+
+    mensaje += "\nTOTAL: $" + total;
+
+    alert(mensaje);
+
+}
+
+</script>
+
+
+<div class="social-buttons">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+    </a>
+    <a href="https://wa.me/56912345678" target="_blank" rel="noopener noreferrer">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+</div>
+
+<footer>
+    <p>© 2026 Bloom Makeup | Diseñado por Mia Carreño</p>
+</footer>
+</body>
+</html>
